@@ -48,7 +48,7 @@ export function TemplatePicker({ onSelectTemplate }: TemplatePickerProps) {
               onClick={() => handleSelectTemplate(template)}
             >
               <h3 className="font-semibold text-lg mb-2">{template.name}</h3>
-              <p className="text-muted-foreground text-sm mb-3">{template.description}</p>
+              <p className="text-muted-foreground text-sm mb-3 [&>a]:underline">{template.description}</p>
               <div className="bg-muted rounded p-2 text-xs font-mono overflow-hidden">
                 <div className="line-clamp-3">{getSnapshotCode(template.code)}...</div>
               </div>

@@ -11,10 +11,7 @@ export const HTML_TEMPLATES: Template[] = [
     name: "Basic HTML",
     description: (
       <>
-        Source code of{" "}
-        <a style={{ textDecoration: "underline" }} href="https://example.net">
-          example.net
-        </a>
+        Source code of <a href="https://example.net">example.net</a>
       </>
     ),
     code: `<!DOCTYPE html>
@@ -68,10 +65,7 @@ export const HTML_TEMPLATES: Template[] = [
     name: "React RadixUI",
     description: (
       <>
-        React19 with{" "}
-        <a style={{ textDecoration: "underline" }} href="https://www.radix-ui.com">
-          Radix UI
-        </a>
+        React19 with <a href="https://www.radix-ui.com">Radix UI</a>
       </>
     ),
     code: `<!DOCTYPE html>
@@ -120,10 +114,7 @@ export const HTML_TEMPLATES: Template[] = [
     name: "Vue NaiveUI",
     description: (
       <>
-        Vue3 with{" "}
-        <a style={{ textDecoration: "underline" }} href="https://naiveui.com">
-          Naive UI
-        </a>
+        Vue3 with <a href="https://naiveui.com">Naive UI</a>
       </>
     ),
     code: `<!DOCTYPE html>
@@ -159,13 +150,166 @@ createApp(Demo).mount('#app')
 </body></html>`,
   },
   {
+    name: "React Motion",
+    description: (
+      <>
+        <a href="https://motion.dev/">Motion</a> with{" "}
+        <a href="https://tailwindcss.com/docs/installation/play-cdn">TailwindCSS 4</a>
+      </>
+    ),
+    code: `<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-clifford: #da373d;
+      }
+      :root,body,#root {
+        height:100%;
+        align-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  
+  <script type="module">
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { motion } from "motion/react"
+
+function App() {
+  return <motion.div
+    initial={{ scale: 0.5 }}
+    animate={
+      {
+        scale: 1,
+        transition: { duration: 0.6 }
+      }
+    }
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.95 }}
+    className="mx-auto bg-blue-100 w-16 aspect-square rounded select-none">
+    div
+  </motion.div>
+}
+
+const root = createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+</body></html>`,
+  },
+  {
+    name: "Recharts",
+    description: (
+      <>
+        Charting library for React - <a href="https://recharts.org/">Recharts</a>
+      </>
+    ),
+    code: `<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>recharts</title>
+    <style>
+      :root,body,#root{
+        height:100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  
+  <script type="module">
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+
+const data = [
+  {
+    name: 'Page A',
+    uv: 4000,
+    pv: 2400,
+    amt: 2400,
+  },
+  {
+    name: 'Page B',
+    uv: 3000,
+    pv: 1398,
+    amt: 2210,
+  },
+  {
+    name: 'Page C',
+    uv: 2000,
+    pv: 9800,
+    amt: 2290,
+  },
+  {
+    name: 'Page D',
+    uv: 2780,
+    pv: 3908,
+    amt: 2000,
+  },
+  {
+    name: 'Page E',
+    uv: 1890,
+    pv: 4800,
+    amt: 2181,
+  },
+  {
+    name: 'Page F',
+    uv: 2390,
+    pv: 3800,
+    amt: 2500,
+  },
+  {
+    name: 'Page G',
+    uv: 3490,
+    pv: 4300,
+    amt: 2100,
+  },
+];
+
+function App() {
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart
+        width={500}
+        height={300}
+        data={data}
+        margin={{
+          top: 5,
+          right: 30,
+          left: 20,
+          bottom: 5,
+        }}
+      >
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis dataKey="name" />
+        <YAxis />
+        <Tooltip />
+        <Legend />
+        <Line type="monotone" dataKey="pv" stroke="#8884d8" activeDot={{ r: 8 }} />
+        <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+const root = createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+</body></html>`,
+  },
+  {
     name: "React FlappyBird",
     description: (
       <>
-        Port of{" "}
-        <a style={{ textDecoration: "underline" }} href="https://v0.app/community/flappy-bird-H6d9DNE50jO">
-          FlappyBird
-        </a>
+        Port of <a href="https://v0.app/community/flappy-bird-H6d9DNE50jO">FlappyBird</a>
       </>
     ),
     code: `<!DOCTYPE html>
