@@ -180,13 +180,13 @@ button {
         background-color: #42424210;
       }
     }
+
+    .css-e393sm * {
+      background-color: transparent !important;
+    }
   }
 
-  .css-15vzj7o * {
-    font-family: inherit !important;
-  }
-
-  .css-17oihi6 * {
+  :has(.css-15vzj7o, .css-17oihi6, .css-b6ej0z) * {
     font-family: inherit !important;
   }
 }

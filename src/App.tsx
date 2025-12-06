@@ -12,7 +12,8 @@ import {
   BugPlayIcon,
   ExternalLinkIcon,
   LoaderIcon,
-  EraserIcon,
+  Wand2Icon,
+  CircleHelpIcon,
 } from "lucide-react";
 import { tinykeys } from "tinykeys";
 
@@ -29,6 +30,7 @@ import { Editor, type EditorRef } from "./Editor";
 import { Sheet } from "./Sheet";
 import { ConsolePanel } from "./ConsolePanel";
 import { ShareModal } from "./ShareModal";
+import { HelpDialog } from "./HelpDialog";
 import { TemplatePicker } from "./TemplatePicker";
 import { useWindowSizeType } from "./hooks/useMediaQuery";
 
@@ -171,11 +173,17 @@ export function App({ initialHTML = "" }: { initialHTML?: string }) {
   }, [format]);
 
   const headerPart = (
-    <header className="flex items-center justify-between border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-2 py-1 min-h-[32px]">
+    <header className="flex items-center justify-between border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 px-2 py-1 min-h-8">
       <div className="flex items-center gap-1.5">
         <TemplatePicker onSelectTemplate={setHTMLCodeAndSyncToEditor} />
         <Separator orientation="vertical" />
-        <h1 className="text-sm font-semibold text-foreground/90">HTML Playground</h1>
+        <h1 className="text-sm font-semibold text-foreground/90 select-none">HTML Playground</h1>
+        <Separator orientation="vertical" />
+        <HelpDialog>
+          <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-muted/80 transition-colors" title="Help">
+            <CircleHelpIcon className="h-3.5 w-3.5 text-foreground/70" />
+          </Button>
+        </HelpDialog>
       </div>
       <div className="flex items-center gap-0.5">
         <Button
@@ -185,7 +193,7 @@ export function App({ initialHTML = "" }: { initialHTML?: string }) {
           onClick={format}
           title="format"
         >
-          <EraserIcon className="h-3.5 w-3.5" />
+          <Wand2Icon className="h-3.5 w-3.5" />
         </Button>
 
         <Button
