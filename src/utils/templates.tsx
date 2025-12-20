@@ -1,5 +1,25 @@
 import type React from "react";
 
+export const initHTML = /* html */ `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      body { scrollbar-gutter: stable; }
+    </style>
+</head>
+<body>
+  <button>Click me!</button>
+</body>
+<script type="module">
+  import confetti from "canvas-confetti";
+  globalThis.showConfetti = () => { confetti(); console.log("Confetti!"); }
+  document.querySelector("button")?.addEventListener("click", globalThis.showConfetti);
+</script>
+</html>`;
+
 export interface Template {
   name: string;
   description: React.ReactNode;

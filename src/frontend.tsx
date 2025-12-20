@@ -8,26 +8,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from "@/components/theme-provider";
 import { App } from "./App";
 import { rewriteHTML } from "./utils/rewriteHTML";
 import { atou } from "./utils/utils";
+import { initHTML } from "./utils/templates";
 
-let initialHTML = /* html */ `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-  <button onclick="showConfetti()">Click me!</button>
-</body>
-<script type="module">
-  import confetti from "canvas-confetti";
-  globalThis.showConfetti = () => { confetti(); console.log("Confetti!"); }
-</script>
-</html>`;
+let initialHTML = initHTML;
 
 try {
   const hash = window.location.hash.slice(1);
