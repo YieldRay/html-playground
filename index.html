@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="HTML Playground — write HTML, TypeScript and React in the browser."
+    />
+    <meta name="theme-color" content="#18181b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>HTML Playground</title>
+    <script>
+      try {
+        var storedTheme = localStorage.getItem("html-playground-theme");
+        var darkTheme =
+          storedTheme === "dark" ||
+          ((!storedTheme || storedTheme === "system") &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (darkTheme) document.documentElement.classList.add("dark");
+        document.documentElement.style.colorScheme = darkTheme ? "dark" : "light";
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
