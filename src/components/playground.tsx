@@ -13,7 +13,7 @@ import { useChiiSession } from "@/hooks/use-chii-session";
 import { useCompiledHTML } from "@/hooks/use-compiled-html";
 import { useIsCompact } from "@/hooks/use-media-query";
 import { compileHTMLAsync } from "@/lib/compiler-client";
-import { injectEruda } from "@/lib/preview-runtime";
+import { toggleEruda } from "@/lib/preview-runtime";
 import { encodeCode } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
@@ -119,7 +119,7 @@ export function Playground({ initialCode }: PlaygroundProps) {
   const handleEruda = useCallback(() => {
     const preview = previewRef.current;
     if (!preview || preview.contentDocument?.readyState === "loading") return;
-    injectEruda(preview);
+    toggleEruda(preview);
   }, []);
 
   const handleExport = useCallback(async () => {

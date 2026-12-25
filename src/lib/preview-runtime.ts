@@ -44,15 +44,45 @@ export function relayChiiMessage(
   }
 }
 
-export function injectEruda(preview: HTMLIFrameElement): boolean {
-  const previewWindow = preview.contentWindow as
-    | (Window & { eruda?: { show: () => void } })
-    | null;
+type ErudaApi = {
+  show: () => void;
+  hide: () => void;
+};
+
+type ErudaPreviewWindow = Window & {
+  __playgroundEruda?: ErudaApi;
+  eruda?: ErudaApi;
+};
+
+function isErudaVisible(previewWindow: Window, previewDocument: Document): boolean {
+  const devtools = previewDocument
+    .getElementById("eruda")
+    ?.shadowRoot?.querySelector<HTMLElement>(".eruda-dev-tools");
+  if (!devtools) return false;
+  const style = previewWindow.getComputedStyle(devtools);
+  return style.display !== "none" && style.opacity !== "0";
+}
+
+export function toggleEruda(preview: HTMLIFrameElement): boolean {
+  const previewWindow = preview.contentWindow as ErudaPreviewWindow | null;
   const previewDocument = preview.contentDocument;
   if (!previewWindow || !previewDocument) return false;
 
-  if (previewWindow.eruda) {
-    previewWindow.eruda.show();
+  // eruda mounts an element with id="eruda", so window.eruda resolves to that div.
+  // Prefer our own handle and only fall back to a real global eruda API object.
+  const candidate = previewWindow.__playgroundEruda ?? previewWindow.eruda;
+  const eruda =
+    candidate &&
+    typeof candidate.show === "function" &&
+    typeof candidate.hide === "function"
+      ? candidate
+      : undefined;
+  if (eruda) {
+    if (isErudaVisible(previewWindow, previewDocument)) {
+      eruda.hide();
+    } else {
+      eruda.show();
+    }
     return true;
   }
   if (previewDocument.getElementById("__eruda_loader__")) return false;
